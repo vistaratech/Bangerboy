@@ -11,11 +11,22 @@ Phone/PC browser → Bluetooth → ESP32-C3 → relay.
 | GND          | GND      |
 | IN           | GPIO4    |
 
+0.96 inch OLED irundha (illaama-um work aagum):
+
+| OLED | ESP32-C3 |
+| ---- | -------- |
+| VCC  | 3V3      |
+| GND  | GND      |
+| SCL  | GPIO6    |
+| SDA  | GPIO5    |
+
+3D print box (STL), 230V wiring, safety: [hardware/README.md](hardware/README.md)
+
 ## 2. ESP32-C3 firmware
 
 Arduino IDE-la `firmware/bangerboy/bangerboy.ino` open pannunga.
 
-- Library: **NimBLE-Arduino** (2.x)
+- Library: **NimBLE-Arduino** (2.x), **Adafruit SSD1306** (Adafruit GFX-um serndhu varum)
 - Board: **ESP32C3 Dev Module**
 - USB CDC On Boot: **Enabled**
 

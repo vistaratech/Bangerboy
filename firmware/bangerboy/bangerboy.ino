@@ -6,11 +6,14 @@
 //
 // Wiring: relay VCC -> 5V, GND -> GND, IN -> GPIO4
 // Board:  "ESP32C3 Dev Module", USB CDC On Boot: Enabled
-// Library: NimBLE-Arduino 2.x
+//         OLED (optional): VCC -> 3V3, GND -> GND, SDA -> GPIO5, SCL -> GPIO6
+// Libraries: NimBLE-Arduino 2.x, Adafruit SSD1306 (with Adafruit GFX)
 
 #include <NimBLEDevice.h>
 #include <driver/gpio.h>
 #include <esp_timer.h>
+
+#include "screen.h"
 
 // ---------- Change these to match your board ----------
 constexpr gpio_num_t RELAY_PIN = GPIO_NUM_4;
@@ -69,6 +72,8 @@ void setRelay(bool on) {
   if (on == relayOn) return;
   relayOn = on;
   writeRelayPin(on);
+  screenFlash = on;
+  screenShot = burst.fired;
   uint8_t event[] = {EV_RELAY, uint8_t(on), uint8_t(burst.fired & 0xFF), uint8_t(burst.fired >> 8)};
   statusChr->setValue(event, sizeof(event));
   statusChr->notify();
@@ -76,6 +81,7 @@ void setRelay(bool on) {
 
 void stopNow() {
   burst.active = false;
+  screenFiring = false;
   setRelay(false);
 }
 
@@ -93,6 +99,7 @@ void startBurst(const Command& cmd) {
   burst.count = constrain(cmd.d, 1, MAX_SHOTS);
   burst.fired = 0;
   burst.active = true;
+  screenShots = burst.count;
 }
 
 void handleCommand(const Command& cmd) {
@@ -129,9 +136,11 @@ void runBurst() {
     if (t >= int64_t(burst.fired - 1) * burst.periodUs + burst.onUs) setRelay(false);
   } else if (burst.fired >= burst.count) {
     burst.active = false;
+    screenFiring = false;
   } else if (t >= int64_t(burst.fired) * burst.periodUs) {
     burst.fired++;
     setRelay(true);
+    screenFiring = true;
   }
 }
 
@@ -170,9 +179,11 @@ class ServerCallbacks : public NimBLEServerCallbacks {
   void onConnect(NimBLEServer* server, NimBLEConnInfo& info) override {
     // 7.5-15 ms connection interval, for the lowest trigger delay the phone allows.
     server->updateConnParams(info.getConnHandle(), 6, 12, 0, 200);
+    screenLinked = true;
     Serial.println("App connected");
   }
   void onDisconnect(NimBLEServer*, NimBLEConnInfo&, int) override {
+    screenLinked = false;
     Command off = {OP_STOP, 0, 0, 0, 0};
     xQueueReset(commands);
     xQueueSend(commands, &off, 0);
@@ -189,6 +200,7 @@ void setup() {
 
   Serial.begin(115200);
   commands = xQueueCreate(16, sizeof(Command));
+  screen::begin();
 
   NimBLEDevice::init(DEVICE_NAME);
   NimBLEDevice::setPower(9);

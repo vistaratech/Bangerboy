@@ -9,3 +9,4 @@ local.properties
 .env
 .env.*
 *.apk
+hardware/check/
