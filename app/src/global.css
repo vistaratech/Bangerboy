@@ -1,0 +1,105 @@
+/* The colours come from src/theme.js. */
+:root {
+  /* The Android app draws under the phone's own status and navigation bars. */
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+html { background: var(--bar); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); overscroll-behavior-y: none; }
+#root { display: flex; min-height: 100dvh; }
+* { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* The trigger is held down with a thumb, so long-press menus and scrolling stay off it. */
+[data-trigger] {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--fill) var(--at), var(--paper) var(--at));
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11.5px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: var(--cap);
+  box-shadow: inset 0 -5px 0 var(--capShade);
+}
+input[type='range']::-moz-range-track {
+  height: 5px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--fill) var(--at), var(--paper) var(--at));
+}
+input[type='range']::-moz-range-thumb {
+  width: 23px;
+  height: 23px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: var(--cap);
+}
+
+.timing-input {
+  width: 4ch;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 18px 'JetBrains Mono Variable', Menlo, monospace;
+  text-align: center;
+}
+
+.text-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--field);
+  color: var(--ink);
+  font: 500 17px 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+.login {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px;
+}
+.login-wide { flex-direction: row; gap: 88px; padding: 48px; }
+.login-key {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 28%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: drop-shadow(0 18px 22px rgba(20, 20, 20, 0.28));
+  transition: translate 180ms ease-out;
+}
+@media (hover: hover) {
+  .login-key:hover { translate: 0 -6px; }
+}
+.save-row { display: flex; align-items: flex-end; gap: 12px; max-width: 560px; }

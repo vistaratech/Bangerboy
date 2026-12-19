@@ -1,0 +1,20 @@
+{
+  "appId": "com.vistaratech.bangerboy",
+  "appName": "Bangerboy",
+  "webDir": "dist-android",
+  "backgroundColor": "#141414",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    },
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Looking for Banger kit v2…",
+        "cancel": "Cancel",
+        "availableDevices": "Choose your kit",
+        "noDeviceFound": "Banger kit v2 not found. Check its power."
+      }
+    }
+  }
+}
