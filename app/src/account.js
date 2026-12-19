@@ -3,7 +3,6 @@ import { call } from './api.js';
 import { ceaseFire } from './blaster.js';
 import { relay } from './ble.js';
 import { useSaved } from './hooks.js';
-import { setToken } from './server.js';
 
 /**
  * Who is signed in. After one sign-in the app also opens without internet, because the sounds
@@ -16,7 +15,6 @@ export function useAccount() {
   const forget = useCallback(() => {
     ceaseFire();
     relay.disconnect();
-    setToken(null);
     localStorage.removeItem('bangerboy.setups');
     // The next sign-in starts on the main page, not in Settings.
     window.history.replaceState(null, '', window.location.pathname);

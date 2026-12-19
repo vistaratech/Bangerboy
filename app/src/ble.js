@@ -1,7 +1,6 @@
 // Bluetooth link to the ESP32. The message format matches firmware/bangerboy/bangerboy.ino.
 
 import { KIT } from './kit.js';
-import { isApp } from './server.js';
 
 const SERVICE = 'b4a60001-7c1e-4f0b-9d52-3e8c1a47b0e1';
 const COMMAND = 'b4a60002-7c1e-4f0b-9d52-3e8c1a47b0e1';
@@ -30,7 +29,7 @@ class RelayLink {
   #token = 0;
   #pingTimer = null;
 
-  supported = () => isApp || !!navigator.bluetooth;
+  supported = () => !!navigator.bluetooth;
 
   subscribe = (fn) => {
     this.#listeners.add(fn);
@@ -46,10 +45,7 @@ class RelayLink {
   connect = async () => {
     this.#set({ status: 'connecting', error: null });
     try {
-      const bluetooth = isApp
-        ? (await import('./nativeBluetooth.js')).nativeBluetooth
-        : navigator.bluetooth;
-      const device = await bluetooth.requestDevice({
+      const device = await navigator.bluetooth.requestDevice({
         filters: [{ services: [SERVICE] }],
       });
       if (device !== this.#device) {
@@ -65,7 +61,7 @@ class RelayLink {
       const closed = err.name === 'NotFoundError';
       this.#set({
         status: 'idle',
-        error: closed ? null : err.userMessage ?? `Could not connect. Check that ${KIT} has power and is close by.`,
+        error: closed ? null : `Could not connect. Check that ${KIT} has power and is close by.`,
       });
       if (!closed) console.error(err);
     }

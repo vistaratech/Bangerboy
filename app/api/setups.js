@@ -5,8 +5,6 @@ import { fail, json, readJson, signedInRoute } from '../server/http.js';
 import { GUNS, MODE_LABELS } from '../src/guns.js';
 import { clampTo, LIMITS } from '../src/timing.js';
 
-export { OPTIONS } from '../server/http.js';
-
 const MAX_NAME = 40;
 
 /** Keeps only known guns and numbers, inside the limits the relay accepts. */

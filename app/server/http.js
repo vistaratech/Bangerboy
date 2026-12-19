@@ -10,24 +10,9 @@ export const fail = (status, error) => json({ error }, status);
 
 export const hashToken = (token) => createHash('sha256').update(token).digest('hex');
 
-// The Android app's pages are served from this address inside the phone, so its requests come from
-// another site. It gets its own permission, and sends the session as a token instead of a cookie.
-const APP_ORIGIN = 'https://localhost';
-export const fromApp = (request) => request.headers.get('origin') === APP_ORIGIN;
-
-function allowApp(request, response) {
-  response.headers.append('vary', 'Origin');
-  if (fromApp(request)) {
-    response.headers.set('access-control-allow-origin', APP_ORIGIN);
-    response.headers.set('access-control-allow-headers', 'content-type, authorization');
-    response.headers.set('access-control-allow-methods', 'GET, POST, DELETE');
-    response.headers.set('access-control-max-age', '86400');
-  }
-  return response;
-}
-
-/** Answers the browser's question "may the app call this?" */
-export const OPTIONS = (request) => allowApp(request, new Response(null, { status: 204 }));
+// The Android app keeps its session as a token, not a cookie, and says so with this header. A web page
+// on another site cannot send it: the browser would ask this server first, and it never agrees.
+export const fromApp = (request) => request.headers.get('x-bangerboy-app') === '1';
 
 export function readToken(request) {
   const bearer = request.headers.get('authorization')?.match(/^Bearer ([\w-]+)$/);
@@ -68,10 +53,10 @@ export async function readJson(request, maxBytes = 20_000) {
 
 export const route = (handle) => async (request) => {
   try {
-    return allowApp(request, await handle(request));
+    return await handle(request);
   } catch (err) {
     console.error(`${request.method} ${new URL(request.url).pathname} failed:`, err.message);
-    return allowApp(request, fail(500, 'The server could not do that. Try again.'));
+    return fail(500, 'The server could not do that. Try again.');
   }
 };
 

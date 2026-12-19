@@ -4,7 +4,6 @@ import { Message, TextField } from './controls.jsx';
 import { Keycap } from './Keycap.jsx';
 import { KIT } from './kit.js';
 import { dropIn, hop, riseIn, shakeNo } from './motion.js';
-import { asksForServer, getServer, setServer } from './server.js';
 import { C, CREAM, FONT } from './theme.js';
 
 // Where the top face sits inside the keycap drawing, as a share of its size.
@@ -17,7 +16,6 @@ export function Login({ onSignIn, onSignedIn }) {
   const panelRef = useRef(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [site, setSite] = useState(() => getServer().replace('https://', ''));
   const [held, setHeld] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -38,7 +36,6 @@ export function Login({ onSignIn, onSignedIn }) {
     setBusy(true);
     setError(null);
     try {
-      if (asksForServer) setServer(form.get('site'));
       const signedIn = await onSignIn(form.get('email'), form.get('password'));
       const key = keyRef.current.getBoundingClientRect();
       onSignedIn(signedIn, {
@@ -79,13 +76,6 @@ export function Login({ onSignIn, onSignedIn }) {
 
         <View ref={panelRef} style={styles.panel}>
           <Text accessibilityRole="header" style={[styles.title, { fontSize: wide ? 120 : 68 }]}>BANGER{wide ? '\n' : ''}BOY.</Text>
-          {asksForServer && (
-            <TextField
-              id="site" name="site" label="Website link" type="text" inputMode="url" autoCapitalize="none"
-              autoComplete="url" placeholder="bangerboy.vercel.app" required enterKeyHint="next"
-              value={site} onChange={setSite}
-            />
-          )}
           <TextField
             id="email" name="email" label="Email" type="email" autoComplete="username" required
             enterKeyHint="next" value={email} onChange={setEmail}

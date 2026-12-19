@@ -6,8 +6,6 @@ import {
 } from '../server/http.js';
 import { checkPassword } from '../server/password.js';
 
-export { OPTIONS } from '../server/http.js';
-
 const MAX_FAILURES = 10;
 const WINDOW_MINUTES = 15;
 

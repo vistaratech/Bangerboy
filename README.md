@@ -48,46 +48,39 @@ npm run set-login -- pudhu@email.com pudhu-password
 - 15 nimishathula 10 thadava thappu password pota, andha internet connection-la irundhu login block aagum.
 - Oru thadava login panna apram internet illaama-um app open aagum. Save/Delete-ku mattum internet venum.
 
-## 4. Vercel-la hosting
+## 4. Website (Vercel)
 
-`app/vercel.json` ready-a irukku. Neenga panna vendiyadhu:
+Website: https://app-five-liard-13.vercel.app
 
-1. vercel.com → **Add New → Project** → GitHub-la `Bangerboy` repo import pannunga.
-2. **Root Directory**: `app` select pannunga. (Idhu marandha build fail aagum.)
-3. **Environment Variables**-la add pannunga: name `DATABASE_URL`, value `app/.env` file-la irukkura adhe address.
-4. **Deploy**. Apram `https://...vercel.app` link-a open panni login pannunga.
+GitHub `main`-ku push panna, Vercel thaanave pudhu version podum. Vercel project settings: **Root Directory** `app`,
+**Environment Variable** `DATABASE_URL`. Database password maathina, Vercel-layum pudhusa pottu **Redeploy** pannunga.
 
-Adhukku apram GitHub-ku push panna podhum, Vercel thaanave pudhu version podum.
+Browser Bluetooth Android Chrome-layum computer Chrome-layum mattum work aagum.
 
-Browser Bluetooth-ku `https://` address kattayam venum. Vercel link adhukku podhum. Android Chrome-la open panni
-Menu → **Add to Home screen** kudutha app maari varum. iPhone Safari-la web Bluetooth illa, sound mattum varum.
+## 5. Android app
 
-## 5. Android APK
+`android/` folder-la irukku. Idhu native app (Kotlin, Jetpack Compose): website-a open panradhu illa. Sound, Bluetooth,
+screens ellam phone-oda sondha vazhila odum. Android 8 illa adhukku mela venum.
 
-APK-kulla app, sounds ellam irukku. Login-um Setups-um mattum Vercel website-a use pannum, so **mudhalla Vercel-la
-host pannunga**. App-la mudhal thadava login pannum podhu **Website link** kekkum: unga `...vercel.app` link-a podunga.
+- Login-um setups save-um mattum internet use pannum. Oru thadava login panna apram internet illaama-um app odum.
+- Server address `android/gradle.properties`-la `bangerboy.server`. Adhu app-kullaye irukkum, app adha kekkaadhu.
 
-Marubadi build panna (Android SDK + JDK 17 illa 21 venum):
+Build panna (Android SDK, JDK 17):
 
 ```
-cd app
-npm run android
 cd android
-gradlew assembleDebug
+gradlew testDebugUnitTest
+gradlew assembleRelease
 ```
 
-APK inga varum: `app/android/app/build/outputs/apk/debug/app-debug.apk`
+APK: `android/app/build/outputs/apk/release/app-release.apk`. Test pictures: `android/app/build/screens`.
 
-Website link-a APK-kulaye vekkanumna, `npm run android`-ku munnadi `app/.env.android` file-la idha podunga. Apram app
-link kekkaadhu:
-
-```
-VITE_SERVER_URL=https://unga-link.vercel.app
-```
+Play Store-la poda sondha signing key venum: `android/app/build.gradle.kts`-la `signingConfig`.
 
 ## Maathanum na
 
-- **Real gun recording:** `app/public/sounds/ak47.wav` maari adhe file name-la replace pannunga.
+- **Real gun recording:** `app/public/sounds/ak47.wav`, `android/app/src/main/res/raw/ak47.wav` maari adhe file
+  name-la replace pannunga (16-bit WAV).
   Bang-ku munnadi irukkura silence-a cut pannidunga, illana relay munnadiye click aagum.
 - **Ovvoru gun-oda timing:** app-la **Settings** → gun select pannunga → maathunga → FIRE panni paarunga.
   - Time between shots: 36 - 2000 ms
@@ -95,10 +88,10 @@ VITE_SERVER_URL=https://unga-link.vercel.app
   - Shots in one pull (Auto): 1 - 200
   - Maathinadhu andha device-la mattum irukkum. **Setups**-la name potu **Save** panna database-la save
     aagum; endha device-la login pannalum **Load** pannalaam.
-  - Ella device-kum default maathanumna `app/src/guns.js`-la `periodMs`, `onMs`, `mag`.
-- **Colour theme:** app-la **Settings → Colour theme**. Pudhu theme add panna `app/src/theme.js`-la `THEMES`.
+  - Ella device-kum default maathanumna `app/src/guns.js`-um `android/.../Guns.kt`-um: `periodMs`, `onMs`, `mag`.
+- **Colour theme:** app-la **Settings → Colour theme**. Pudhu theme add panna `app/src/theme.js`-um `android/.../Theme.kt`-um.
 - **App icon:** `app/public/icon.svg` maathi `npm run icons`.
-- **Hardware name (Banger kit v2):** moonu edathula maathanum: `app/src/kit.js`, `app/capacitor.config.json`, `.ino` file-la `DEVICE_NAME`.
+- **Hardware name (Banger kit v2):** moonu edathula maathanum: `app/src/kit.js`, `android/.../KitLink.kt`-la `KIT`, `.ino` file-la `DEVICE_NAME`.
 - **Relay pin:** `.ino` file-la `RELAY_PIN`.
 
 ## Safety

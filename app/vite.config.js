@@ -4,15 +4,13 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { api } from './server/vite-api.js';
 import { KIT } from './src/kit.js';
 
-// `--mode android` makes the files that go inside the Android app.
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
   resolve: { alias: { 'react-native': 'react-native-web' } },
   server: { port: 5173, host: true },
-  build: { outDir: mode === 'android' ? 'dist-android' : 'dist' },
   plugins: [
     react(),
     api(),
-    mode !== 'android' && VitePWA({
+    VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       workbox: {
@@ -34,4 +32,4 @@ export default defineConfig(({ mode }) => ({
       },
     }),
   ],
-}));
+});
