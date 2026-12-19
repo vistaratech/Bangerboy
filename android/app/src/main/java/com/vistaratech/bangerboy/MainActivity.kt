@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge() // before the first frame, so nothing jumps
         setContent {
             val dark = app.store.theme.dark
             LaunchedEffect(dark) {
